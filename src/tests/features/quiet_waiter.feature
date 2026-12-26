@@ -55,6 +55,15 @@ Feature: QuietWaiter dining phrases
     And the displayed phrase is an English phrase
 
   @desktop
+  Scenario: Provide installation icons while offline
+    Given the QuietWaiter app is open
+    And the service worker is ready
+    When the browser is offline
+    Then the installation icons and Apple touch icon are available
+    When I select About
+    Then the Apple touch icon is available
+
+  @desktop
   Scenario: Open the About page and return
     Given the QuietWaiter app is open
     When I select About

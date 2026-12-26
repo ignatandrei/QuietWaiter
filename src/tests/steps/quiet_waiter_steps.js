@@ -228,6 +228,75 @@ Then("QuietWaiter is displayed", async function () {
   await this.page.getByRole("heading", { name: "QuietWaiter" }).waitFor();
 });
 
+Then("the installation icons and Apple touch icon are available", async function () {
+  const result = await this.page.evaluate(async function () {
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    const manifestResponse = await fetch(manifestLink.href);
+    if (!manifestResponse.ok) throw new Error("Manifest is unavailable");
+    const manifest = await manifestResponse.json();
+    const required = [
+      { sizes: "192x192", purpose: "any" },
+      { sizes: "512x512", purpose: "any" },
+      { sizes: "512x512", purpose: "maskable" }
+    ];
+    const icons = await Promise.all(required.map(async function (entry) {
+      const icon = manifest.icons.find(function (candidate) {
+        return candidate.type === "image/png" && candidate.sizes === entry.sizes &&
+          (candidate.purpose || "any").split(/\s+/).includes(entry.purpose);
+      });
+      if (!icon) throw new Error("Missing " + entry.sizes + " " + entry.purpose + " icon");
+      const response = await fetch(new URL(icon.src, manifestResponse.url));
+      if (!response.ok || !response.headers.get("content-type").startsWith("image/png")) {
+        throw new Error("PNG icon is unavailable");
+      }
+      const image = await createImageBitmap(await response.blob());
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, image.width, image.height).data;
+      let opaque = true;
+      let safe = true;
+      for (let y = 0; y < image.height; y += 1) {
+        for (let x = 0; x < image.width; x += 1) {
+          const offset = (y * image.width + x) * 4;
+          if (pixels[offset + 3] !== 255) opaque = false;
+          if (entry.purpose === "maskable" &&
+              Math.hypot(x + 0.5 - image.width / 2, y + 0.5 - image.height / 2) > image.width * 0.4 &&
+              (pixels[offset] !== 247 || pixels[offset + 1] !== 245 || pixels[offset + 2] !== 239)) safe = false;
+        }
+      }
+      return { width: image.width, height: image.height, opaque: opaque, safe: safe };
+    }));
+    return { icons: icons };
+  });
+  assert.deepStrictEqual(result.icons, [
+    { width: 192, height: 192, opaque: true, safe: true },
+    { width: 512, height: 512, opaque: true, safe: true },
+    { width: 512, height: 512, opaque: true, safe: true }
+  ]);
+  await checkAppleTouchIcon(this.page);
+});
+
+async function checkAppleTouchIcon(page) {
+  const result = await page.evaluate(async function () {
+    const link = document.querySelector('link[rel="apple-touch-icon"]');
+    if (!link) throw new Error("Apple touch icon link is missing");
+    const response = await fetch(link.href);
+    if (!response.ok || !response.headers.get("content-type").startsWith("image/png")) {
+      throw new Error("Apple touch icon is unavailable");
+    }
+    const image = await createImageBitmap(await response.blob());
+    return { sizes: link.getAttribute("sizes"), width: image.width, height: image.height };
+  });
+  assert.deepStrictEqual(result, { sizes: "180x180", width: 180, height: 180 });
+}
+
+Then("the Apple touch icon is available", async function () {
+  await checkAppleTouchIcon(this.page);
+});
+
 Then("the About page is displayed", async function () {
   await this.page.getByRole("heading", { name: "About" }).waitFor();
   await this.page.getByText("It has no backend or tracking.", { exact: false }).waitFor();
