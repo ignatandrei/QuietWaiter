@@ -1,0 +1,63 @@
+Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and PWA. Do not create a backend.
+
+## Data
+
+- Load phrases from `data/quiet-dining-phrases.json`.
+- Each phrase must support display in English and Romanian.
+- Use future-ready language handling because more languages may be added later.
+- Timing and tag metadata remain data-only. Do not display metadata or add metadata filters.
+
+## Phrase behavior
+
+- Show one phrase by default.
+- Select a random English phrase on the initial page load.
+- Add a prominent "Next phrase" control.
+- Cycle through phrases without repeating a phrase until all phrases for the selected language have been shown.
+- Reset the repeat-free cycle when the language changes.
+- Add a compact language dropdown.
+- English is the initial language.
+- Remember the selected language in local storage across visits.
+
+## Interface
+
+- Keep the design calm, light, and high-contrast.
+- Use a soft neutral background and avoid dark mode.
+- Make the phrase the primary visual focus in a prominent, vertically centered card.
+- Keep the header small and use "QuietWaiter".
+- Use large touch targets.
+- Support keyboard navigation and visible focus.
+- Show only the install and version UI when appropriate.
+- Show a clear loading or offline error if the JSON file cannot load.
+- Disable phrase and language controls while phrase data is unavailable.
+
+## PWA and installation
+
+- Include a web manifest, app icons, and a service worker.
+- Cache the app shell and `data/quiet-dining-phrases.json` for offline use.
+- Use a simple quiet-speech-bubble or plate-style icon matching the calm light theme.
+- Show an "Install offline" button only when the browser exposes PWA installation support.
+- After successful installation, hide the install button and show "Installed offline".
+- Automatically activate downloaded PWA updates and reload once so users receive the latest data and version.
+
+## Version and deployment
+
+- Generate the PWA version at deployment time from the UTC deployment timestamp.
+- Use the `yyyyMMddHHmmss` format.
+- Display the version in the footer as `Version: yyyyMMddHHmmss`.
+- Use the same version value in the visible UI and PWA cache name.
+- Add a GitHub Actions YAML workflow that deploys the app to GitHub Pages.
+- Deploy automatically from pushes to the `main` branch.
+
+## Confirmed implementation decisions
+
+- Choose the next phrase randomly from the phrases not yet shown in the selected language.
+- On a language change, reset the repeat-free cycle and show a random phrase in the new language.
+- A new cycle must not begin with the phrase shown last in the previous cycle.
+- Use native dropdown labels: `English` and `Română`. Keep the rest of the interface in English.
+- While phrase JSON is loading, show `Loading phrases...` in the card and disable the language and phrase controls.
+- If phrase JSON cannot load, show an offline-style error and a `Retry` control.
+- Place `Install offline` below the phrase card. After installation, replace it with `Installed offline` in the footer.
+- Activate downloaded PWA updates immediately and reload once. Preserve the selected language in local storage.
+- Generate the deployment UTC timestamp once, in `yyyyMMddHHmmss` format. Inject it into both the visible UI and PWA cache name.
+- Use a cache-first strategy for the app shell and phrase JSON. PWA updates provide newly deployed data.
+- Use a soft light plate icon with a quiet speech bubble as the primary mark.
