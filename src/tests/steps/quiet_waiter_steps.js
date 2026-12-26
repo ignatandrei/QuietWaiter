@@ -34,9 +34,14 @@ BeforeAll(async function () {
 
 Before(async function (scenario) {
   const mobile = scenario.pickle.tags.some(function (tag) { return tag.name === "@mobile"; });
+  const usesServiceWorker = scenario.pickle.steps.some(function (step) {
+    return step.text === "the service worker is ready";
+  });
   this.context = await browser.newContext({
     viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 },
-    serviceWorkers: "allow"
+    // Service worker controller takeover reloads the app during non-PWA scenarios.
+    // Allow workers only for scenarios that explicitly verify offline behavior.
+    serviceWorkers: usesServiceWorker ? "allow" : "block"
   });
   await this.context.tracing.start({ screenshots: true, snapshots: true });
   this.page = await this.context.newPage();
