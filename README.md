@@ -45,3 +45,27 @@ To install:
 The app uses HTML, CSS, and JavaScript.
 The source files are in the `src` folder.
 
+## Run the tests
+
+Install the test dependencies and Playwright Chromium browser:
+
+```powershell
+npm install
+npx playwright install chromium
+```
+
+Run the end-to-end BDD tests:
+
+```powershell
+npm run test:e2e
+```
+
+Generate the human-readable BDD report after a test run:
+
+```powershell
+npm run test:e2e:report
+```
+
+The JSON report is written to `src/tests/results/cucumber.json`.
+The HTML report is written to `src/tests/results/cucumber.html`.
+
