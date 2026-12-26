@@ -156,13 +156,13 @@ When("I select Back to QuietWaiter", async function () {
   await this.page.waitForURL(function (url) {
     return url.pathname === "/" || url.pathname.endsWith("/index.html");
   });
+  await waitForAvailable(this.page);
 });
 
 Given("the service worker is ready", async function () {
-  await this.page.waitForTimeout(700);
-  await this.page.evaluate(async function () {
-    const registration = await navigator.serviceWorker.getRegistration();
-    if (!registration) throw new Error("Service worker is not registered");
+  await this.page.waitForFunction(function () {
+    const controller = navigator.serviceWorker.controller;
+    return controller && controller.state === "activated";
   });
 });
 

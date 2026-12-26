@@ -2,6 +2,7 @@
   "name": "quiet-waiter",
   "private": true,
   "scripts": {
+    "start": "node src/tests/server.js",
     "test:e2e": "node src/tests/clean-results.js && cucumber-js --config src/tests/cucumber.js",
     "test:e2e:report": "node src/tests/generate-report.js",
     "test:e2e:ci": "node src/tests/run-ci.js"

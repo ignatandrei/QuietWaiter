@@ -64,3 +64,15 @@ Feature: QuietWaiter dining phrases
     And the About page email is rendered
     When I select Back to QuietWaiter
     Then QuietWaiter is displayed
+
+  @mobile
+  Scenario: Visit the About page for the first time while offline
+    Given the QuietWaiter app is open
+    And the service worker is ready
+    When the browser is offline
+    And I select About
+    Then the About page is displayed
+    And the About page email is rendered
+    When I select Back to QuietWaiter
+    Then QuietWaiter is displayed
+    And the displayed phrase is an English phrase
