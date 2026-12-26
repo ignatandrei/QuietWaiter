@@ -76,3 +76,10 @@ Feature: QuietWaiter dining phrases
     When I select Back to QuietWaiter
     Then QuietWaiter is displayed
     And the displayed phrase is an English phrase
+
+  @desktop
+  Scenario: Provide search and social metadata on both pages
+    Given the QuietWaiter app is open
+    Then the page has complete search and social metadata
+    When I select About
+    Then the page has complete search and social metadata

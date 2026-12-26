@@ -253,3 +253,29 @@ Then("the About page email is rendered", async function () {
   assert.strictEqual(await link.textContent(), "ignatandrei@yahoo.com");
   assert.strictEqual(await link.getAttribute("href"), "mailto:ignatandrei@yahoo.com");
 });
+
+Then("the page has complete search and social metadata", async function () {
+  const isAboutPage = this.page.url().endsWith("/about.html");
+  const pageUrl = "https://ignatandrei.github.io/QuietWaiter" +
+    (isAboutPage ? "/about.html" : "/");
+  const title = isAboutPage ? "About QuietWaiter" : "QuietWaiter";
+  const description = isAboutPage
+    ? "About QuietWaiter"
+    : "Quiet phrases for a calm dining experience";
+  const imageUrl = "https://ignatandrei.github.io/QuietWaiter/social-sharing.png";
+
+  assert.strictEqual(await this.page.locator('link[rel="canonical"]').getAttribute("href"), pageUrl);
+  assert.strictEqual(await this.page.locator('meta[name="description"]').getAttribute("content"), description);
+  assert.strictEqual(await this.page.locator('meta[property="og:title"]').getAttribute("content"), title);
+  assert.strictEqual(await this.page.locator('meta[property="og:description"]').getAttribute("content"), description);
+  assert.strictEqual(await this.page.locator('meta[property="og:url"]').getAttribute("content"), pageUrl);
+  assert.strictEqual(await this.page.locator('meta[property="og:type"]').getAttribute("content"), "website");
+  assert.strictEqual(await this.page.locator('meta[property="og:image"]').getAttribute("content"), imageUrl);
+  assert.strictEqual(await this.page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary_large_image");
+  assert.strictEqual(await this.page.locator('meta[name="twitter:title"]').getAttribute("content"), title);
+  assert.strictEqual(await this.page.locator('meta[name="twitter:description"]').getAttribute("content"), description);
+  assert.strictEqual(await this.page.locator('meta[name="twitter:image"]').getAttribute("content"), imageUrl);
+  const imageResponse = await this.page.request.get(new URL("social-sharing.png", this.page.url()).toString());
+  assert.strictEqual(imageResponse.status(), 200);
+  assert.match(imageResponse.headers()["content-type"], /^image\/png/);
+});

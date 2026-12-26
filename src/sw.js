@@ -8,6 +8,7 @@ const APP_SHELL = [
   "./about.js",
   "./manifest.json",
   "./icons/icon.svg",
+  "./social-sharing.png",
   "./data/quiet-dining-phrases.json"
 ];
 
