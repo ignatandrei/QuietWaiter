@@ -36,9 +36,14 @@ if (!fs.existsSync(jsonFile)) {
           '<span>' + escapeHtml(status) + '</span></li>';
       }).join("");
 
-      const scenarioStatus = (scenario.steps || []).some(function (step) {
-        return step.result && step.result.status === "failed";
-      }) ? "failed" : "passed";
+      const stepStatuses = (scenario.steps || []).map(function (step) {
+        return step.result ? step.result.status : "skipped";
+      });
+      const scenarioStatus = stepStatuses.some(function (status) {
+        return status !== "passed" && status !== "skipped";
+      }) ? "failed" : stepStatuses.length > 0 && stepStatuses.every(function (status) {
+        return status === "passed";
+      }) ? "passed" : "skipped";
 
       return '<section class="scenario ' + scenarioStatus + '">' +
         '<h3>' + escapeHtml(scenario.name) + ' <span>' + scenarioStatus + '</span></h3>' +

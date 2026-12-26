@@ -87,11 +87,7 @@ Given("phrase loading is delayed", async function () {
     window.fetch = function (input, init) {
       const url = typeof input === "string" ? input : input.url;
       if (url.indexOf("data/quiet-dining-phrases.json") >= 0) {
-        return new Promise(function (resolve, reject) {
-          setTimeout(function () {
-            originalFetch(input, init).then(resolve, reject);
-          }, 600);
-        });
+        return new Promise(function () {});
       }
       return originalFetch(input, init);
     };

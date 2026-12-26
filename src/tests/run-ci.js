@@ -24,4 +24,4 @@ const report = spawnSync(process.execPath, ["src/tests/generate-report.js"], {
   shell: false
 });
 
-process.exit(report.status || cucumberResult.status || 0);
+process.exit((report.status === null ? 1 : report.status) || (cucumberResult.status === null ? 1 : cucumberResult.status));
