@@ -1,10 +1,10 @@
 module.exports = {
   default: {
-    paths: ["src/tests/features/**/*.feature"],
-    require: ["src/tests/steps/**/*.js"],
+    paths: ["tests/features/**/*.feature"],
+    require: ["tests/steps/**/*.js"],
     format: [
       "progress",
-      "json:src/tests/results/cucumber.json"
+      "json:tests/results/cucumber.json"
     ],
     publishQuiet: true
   }

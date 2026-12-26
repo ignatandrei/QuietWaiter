@@ -1,0 +1,14 @@
+{
+  "name": "quiet-waiter",
+  "private": true,
+  "scripts": {
+    "start": "node tests/server.js",
+    "test:e2e": "node tests/clean-results.js && cucumber-js --config tests/cucumber.js",
+    "test:e2e:report": "node tests/generate-report.js",
+    "test:e2e:ci": "node tests/run-ci.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "playwright": "^1.57.0"
+  }
+}
