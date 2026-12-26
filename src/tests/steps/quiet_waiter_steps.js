@@ -221,6 +221,7 @@ Then("the offline phrase error appears", async function () {
 });
 
 Then("a Retry control is available", async function () {
+  await this.page.getByRole("button", { name: "Retry" }).waitFor({ state: "visible" });
   assert.strictEqual(await this.page.getByRole("button", { name: "Retry" }).isVisible(), true);
 });
 
