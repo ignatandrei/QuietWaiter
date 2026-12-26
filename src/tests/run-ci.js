@@ -3,8 +3,10 @@
 const { spawnSync } = require("child_process");
 const path = require("path");
 
-const cleanupResult = spawnSync(process.execPath, ["src/tests/clean-results.js"], {
-  cwd: path.resolve(__dirname, "../.."),
+const srcDirectory = path.resolve(__dirname, "..");
+
+const cleanupResult = spawnSync(process.execPath, ["tests/clean-results.js"], {
+  cwd: srcDirectory,
   stdio: "inherit",
   shell: false
 });
@@ -14,16 +16,16 @@ if (cleanupResult.status !== 0) {
 }
 
 const cucumber = process.platform === "win32"
-  ? path.resolve(__dirname, "../../node_modules/.bin/cucumber-js.cmd")
-  : path.resolve(__dirname, "../../node_modules/.bin/cucumber-js");
-const cucumberResult = spawnSync(cucumber, ["--config", "src/tests/cucumber.js"], {
-  cwd: path.resolve(__dirname, "../.."),
+  ? path.resolve(srcDirectory, "node_modules/.bin/cucumber-js.cmd")
+  : path.resolve(srcDirectory, "node_modules/.bin/cucumber-js");
+const cucumberResult = spawnSync(cucumber, ["--config", "tests/cucumber.js"], {
+  cwd: srcDirectory,
   stdio: "inherit",
   shell: process.platform === "win32"
 });
 
-const report = spawnSync(process.execPath, ["src/tests/generate-report.js"], {
-  cwd: path.resolve(__dirname, "../.."),
+const report = spawnSync(process.execPath, ["tests/generate-report.js"], {
+  cwd: srcDirectory,
   stdio: "inherit",
   shell: false
 });

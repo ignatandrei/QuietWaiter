@@ -4,8 +4,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const root = path.resolve(__dirname, "../..");
-const srcDirectory = path.resolve(root, "src");
+const srcDirectory = path.resolve(__dirname, "..");
 
 const types = {
   ".html": "text/html; charset=utf-8",

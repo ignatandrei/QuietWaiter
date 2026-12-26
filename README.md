@@ -79,6 +79,7 @@ dotnet serve --directory src --port 4173
 Use the repository's npm start script:
 
 ```powershell
+cd src
 npm install
 npm start
 ```
@@ -87,6 +88,7 @@ To use a port other than `4173`, set `PORT`:
 
 ```powershell
 $env:PORT=4174
+cd src
 npm start
 ```
 
@@ -110,6 +112,7 @@ Stop a running server with `Ctrl+C`.
 Install the test dependencies and Playwright Chromium browser:
 
 ```powershell
+cd src
 npm install
 npx playwright install chromium
 ```
