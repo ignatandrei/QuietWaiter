@@ -112,18 +112,28 @@ Given("phrase loading fails", async function () {
 });
 
 When("I select Next phrase {int} times", async function (count) {
+  // Wait for the phrase to change after each click: Playwright click completion
+  // does not guarantee that the application's random selection has rendered.
+  this.initialEnglish = await displayedText(this.page);
+  this.seenEnglish.add(this.initialEnglish);
   for (let index = 0; index < count; index += 1) {
-    const text = await displayedText(this.page);
-    if (index === 0) this.initialEnglish = text;
-    this.seenEnglish.add(text);
+    const previousText = await displayedText(this.page);
     await this.page.getByRole("button", { name: "Next phrase" }).click();
+    await this.page.waitForFunction(function (previous) {
+      const phrase = document.getElementById("phrase");
+      return phrase && phrase.textContent.trim() !== previous;
+    }, previousText);
+    this.seenEnglish.add(await displayedText(this.page));
   }
-  this.seenEnglish.add(await displayedText(this.page));
 });
 
 When("I select Next phrase once", async function () {
   this.previousPhrase = await displayedText(this.page);
   await this.page.getByRole("button", { name: "Next phrase" }).click();
+  await this.page.waitForFunction(function (previous) {
+    const phrase = document.getElementById("phrase");
+    return phrase && phrase.textContent.trim() !== previous;
+  }, this.previousPhrase);
 });
 
 When("I select Romanian", async function () {
