@@ -172,7 +172,7 @@ footer {
 
 button:focus-visible,
 select:focus-visible {
-  outline: 3px solid #a9c9bc;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 

@@ -60,7 +60,10 @@
     if (!phrases[index]) return;
     lastShownIndex = index;
     shownIndices.add(index);
-    phraseElement.textContent = phrases[index][currentLanguage];
+    const translation = document.createElement("span");
+    translation.lang = currentLanguage === "romanian" ? "ro" : "en";
+    translation.textContent = phrases[index][currentLanguage];
+    phraseElement.replaceChildren(translation);
   }
 
   function showInitialPhrase() {
@@ -107,7 +110,11 @@
   languageSelect.addEventListener("change", function () {
     if (!phrases.length) return;
     currentLanguage = languageSelect.value;
-    localStorage.setItem(languageKey, currentLanguage);
+    try {
+      localStorage.setItem(languageKey, currentLanguage);
+    } catch (error) {
+      // Continue changing the language when it cannot be saved.
+    }
 
     const previousIndex = lastShownIndex;
     const index = startNewCycle(previousIndex);
@@ -146,14 +153,20 @@
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
 
+    let reloading = false;
     navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (sessionStorage.getItem("quietwaiter-reloaded") === "1") return;
-      sessionStorage.setItem("quietwaiter-reloaded", "1");
+      if (reloading) return;
+      reloading = true;
       window.location.reload();
     });
   }
 
-  const savedLanguage = localStorage.getItem(languageKey);
+  let savedLanguage = null;
+  try {
+    savedLanguage = localStorage.getItem(languageKey);
+  } catch (error) {
+    // Use English when browser storage is unavailable.
+  }
   currentLanguage = savedLanguage === "romanian" ? "romanian" : "english";
   languageSelect.value = currentLanguage;
 
