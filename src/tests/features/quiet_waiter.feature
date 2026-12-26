@@ -53,3 +53,14 @@ Feature: QuietWaiter dining phrases
     And I reload the app
     Then QuietWaiter is displayed
     And the displayed phrase is an English phrase
+
+  @desktop
+  Scenario: Open the About page and return
+    Given the QuietWaiter app is open
+    When I select About
+    Then the About page is displayed
+    And the About page has the phrase data download
+    And the About page has the issue link
+    And the About page email is rendered
+    When I select Back to QuietWaiter
+    Then QuietWaiter is displayed

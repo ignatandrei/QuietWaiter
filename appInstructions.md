@@ -61,3 +61,15 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Generate the deployment UTC timestamp once, in `yyyyMMddHHmmss` format. Inject it into both the visible UI and PWA cache name.
 - Use a cache-first strategy for the app shell and phrase JSON. PWA updates provide newly deployed data.
 - Use a soft light plate icon with a quiet speech bubble as the primary mark.
+
+## About page
+
+- Add a separate `about.html` page.
+- Link to the About page from the footer of the main app.
+- Use “Back to QuietWaiter” as a clear link at the top of the About page.
+- Use the existing calm light visual style, header, footer, version layout, and mobile-first card treatment.
+- Describe QuietWaiter briefly and state that it has no backend or tracking.
+- Add a link labeled `Download phrase data` that downloads `src/data/quiet-dining-phrases.json` as `quiet-dining-phrases.json`.
+- Add a link labeled `Add an issue` that opens `https://github.com/ignatandrei/QuietWaiter/issues/new` in a new browser tab.
+- Display `ignatandrei@yahoo.com` as a mail link assembled and rendered in JavaScript. Do not write the address as plain text in HTML.
+- Include `about.html` and its required assets in the PWA app-shell cache.

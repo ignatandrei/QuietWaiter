@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f5ef">
+    <meta name="description" content="About QuietWaiter">
+    <title>About QuietWaiter</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>QuietWaiter</h1>
+    </header>
+
+    <main class="main-content">
+      <a class="about-link" href="index.html">Back to QuietWaiter</a>
+      <section class="about-content" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p>
+          QuietWaiter shows calm dining phrases in English and Romanian.
+          It works as an offline-friendly web app. It has no backend or tracking.
+        </p>
+        <nav class="about-actions" aria-label="QuietWaiter resources">
+          <a class="about-link" href="data/quiet-dining-phrases.json" download="quiet-dining-phrases.json">
+            Download phrase data
+          </a>
+          <a class="about-link" href="https://github.com/ignatandrei/QuietWaiter/issues/new" target="_blank" rel="noopener noreferrer">
+            Add an issue
+          </a>
+          <a id="email-link" class="about-link" href="#" hidden></a>
+        </nav>
+      </section>
+    </main>
+
+    <footer>
+      <span id="footer-status"></span>
+      <span id="version">Version: __APP_VERSION__</span>
+    </footer>
+
+    <script src="about.js"></script>
+  </body>
+</html>
