@@ -29,15 +29,21 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Show only the install and version UI when appropriate.
 - Show a clear loading or offline error if the JSON file cannot load.
 - Disable phrase and language controls while phrase data is unavailable.
+- In `index.html` and `about.html`, add a calm, consistent `<noscript>` fallback that explains that JavaScript is required for phrase selection and About-page links.
+- Keep JavaScript-disabled fallbacks usable and do not expose the email address as plain HTML.
 
 ## PWA and installation
 
 - Include a web manifest, app icons, and a service worker.
+- Include install-ready 192x192 and 512x512 PNG icons and an Apple touch icon.
+- Include a maskable icon variant and reference the correct icon files in the manifest and HTML head metadata.
 - Cache the app shell and `src/data/quiet-dining-phrases.json` for offline use.
 - Use a simple quiet-speech-bubble or plate-style icon matching the calm light theme.
 - Show an "Install offline" button only when the browser exposes PWA installation support.
 - After successful installation, hide the install button and show "Installed offline".
 - Automatically activate downloaded PWA updates and reload once so users receive the latest data and version.
+- Add `src/404.html` in the existing calm visual style with a clear "Back to QuietWaiter" link and consistent header, footer, and version layout.
+- Include `404.html` in the PWA app-shell cache.
 
 ## Version and deployment
 
@@ -47,6 +53,15 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Use the same version value in the visible UI and PWA cache name.
 - Add a GitHub Actions YAML workflow that deploys the app to GitHub Pages.
 - Deploy automatically from pushes to the `main` branch.
+- Add `src/robots.txt` with the production canonical host.
+- Add `src/sitemap.xml` containing the main and About pages.
+- Deploy both crawler discovery files with GitHub Pages and verify their URLs locally and in deployment.
+
+## Testing
+
+- Test the app's main functionality rather than visual appearance.
+- Use Playwright and Cucumber.js for browser-based behavior specifications.
+- Run desktop and mobile browser coverage and retain readable BDD reports and browser failure artifacts.
 
 ## Confirmed implementation decisions
 
