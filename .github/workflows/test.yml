@@ -1,0 +1,16 @@
+name: Test QuietWaiter
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run non-GUI tests
+        run: node --test

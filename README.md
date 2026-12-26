@@ -45,3 +45,9 @@ To install:
 The app uses HTML, CSS, and JavaScript.
 The source files are in the `src` folder.
 
+Run the non-GUI tests with Node.js 20 or later:
+
+```sh
+node --test
+```
+
