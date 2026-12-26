@@ -34,9 +34,14 @@ BeforeAll(async function () {
 
 Before(async function (scenario) {
   const mobile = scenario.pickle.tags.some(function (tag) { return tag.name === "@mobile"; });
+  const usesServiceWorker = scenario.pickle.steps.some(function (step) {
+    return step.text === "the service worker is ready";
+  });
   this.context = await browser.newContext({
     viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 },
-    serviceWorkers: "allow"
+    // Service worker controller takeover reloads the app during non-PWA scenarios.
+    // Allow workers only for scenarios that explicitly verify offline behavior.
+    serviceWorkers: usesServiceWorker ? "allow" : "block"
   });
   await this.context.tracing.start({ screenshots: true, snapshots: true });
   this.page = await this.context.newPage();
@@ -112,18 +117,28 @@ Given("phrase loading fails", async function () {
 });
 
 When("I select Next phrase {int} times", async function (count) {
+  // Wait for the phrase to change after each click: Playwright click completion
+  // does not guarantee that the application's random selection has rendered.
+  this.initialEnglish = await displayedText(this.page);
+  this.seenEnglish.add(this.initialEnglish);
   for (let index = 0; index < count; index += 1) {
-    const text = await displayedText(this.page);
-    if (index === 0) this.initialEnglish = text;
-    this.seenEnglish.add(text);
+    const previousText = await displayedText(this.page);
     await this.page.getByRole("button", { name: "Next phrase" }).click();
+    await this.page.waitForFunction(function (previous) {
+      const phrase = document.getElementById("phrase");
+      return phrase && phrase.textContent.trim() !== previous;
+    }, previousText);
+    this.seenEnglish.add(await displayedText(this.page));
   }
-  this.seenEnglish.add(await displayedText(this.page));
 });
 
 When("I select Next phrase once", async function () {
   this.previousPhrase = await displayedText(this.page);
   await this.page.getByRole("button", { name: "Next phrase" }).click();
+  await this.page.waitForFunction(function (previous) {
+    const phrase = document.getElementById("phrase");
+    return phrase && phrase.textContent.trim() !== previous;
+  }, this.previousPhrase);
 });
 
 When("I select Romanian", async function () {

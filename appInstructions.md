@@ -63,6 +63,15 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Use Playwright and Cucumber.js for browser-based behavior specifications.
 - Run desktop and mobile browser coverage and retain readable BDD reports and browser failure artifacts.
 
+## Search and social sharing
+
+- Add canonical URLs to the main and About pages.
+- Add Open Graph title, description, URL, type, and image metadata to both pages.
+- Add Twitter Card metadata to both pages.
+- Include a 1200x630 sharing image at `src/icons/share-image.png`.
+- Include the sharing image in the PWA app-shell cache.
+- Verify canonical and social metadata on both deployed pages.
+
 ## Confirmed implementation decisions
 
 - Choose the next phrase randomly from the phrases not yet shown in the selected language.
