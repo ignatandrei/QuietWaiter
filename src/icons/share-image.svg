@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f5ef"/>
+  <circle cx="600" cy="316" r="250" fill="#fffef9" stroke="#dcd8cd" stroke-width="12"/>
+  <path d="M455 400c82 68 210 68 290-7" fill="none" stroke="#4d7467" stroke-width="20" stroke-linecap="round"/>
+  <path d="M500 286c0-56 43-102 100-102s100 46 100 102-43 102-100 102h-25l-55 44 14-63c-21-19-34-50-34-83z" fill="#4d7467"/>
+  <circle cx="568" cy="283" r="11" fill="#fffef9"/>
+  <circle cx="632" cy="283" r="11" fill="#fffef9"/>
+  <text x="600" y="105" text-anchor="middle" fill="#4d7467" font-family="Georgia, serif" font-size="82" font-weight="700">QuietWaiter</text>
+  <text x="600" y="155" text-anchor="middle" fill="#4d7467" font-family="Arial, sans-serif" font-size="34">Calm phrases for dining out</text>
+</svg>
