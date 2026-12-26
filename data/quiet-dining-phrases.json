@@ -1,0 +1,52 @@
+[
+  {
+    "english": "Hi! I'm having a quiet meal today, thanks. I'll ask if I need anything.",
+    "timing": ["start"],
+    "tags": ["direct"]
+  },
+  {
+    "english": "I'd prefer to eat quietly, please. No need to check in unless I signal you.",
+    "timing": ["start"],
+    "tags": ["direct"]
+  },
+  {
+    "english": "Thanks for looking after me. I'm not up for conversation, so I'll let you know if I need anything.",
+    "timing": ["start"],
+    "tags": ["direct"]
+  },
+  {
+    "english": "Hello. I'd like some quiet time, please. I'll call you over if I need assistance.",
+    "timing": ["start"],
+    "tags": ["formal"]
+  },
+  {
+    "english": "I appreciate it, but I'd prefer minimal interaction today. I'll let you know if I need anything.",
+    "timing": ["start"],
+    "tags": ["formal"]
+  },
+  {
+    "english": "Could you please give me some space and check back only if necessary?",
+    "timing": ["start"],
+    "tags": ["formal"]
+  },
+  {
+    "english": "Quiet meal, please. I'll wave if I need you.",
+    "timing": ["start"],
+    "tags": ["very brief"]
+  },
+  {
+    "english": "I'm all set for now, thank you. I'll get your attention if that changes.",
+    "timing": ["start"],
+    "tags": ["very brief"]
+  },
+  {
+    "english": "No conversation needed today, thanks. I'll ask if I need anything.",
+    "timing": ["start"],
+    "tags": ["very brief"]
+  },
+  {
+    "english": "I'd like to dine undisturbed, please. Thank you.",
+    "timing": ["start"],
+    "tags": ["very brief"]
+  }
+]
