@@ -3,11 +3,15 @@
 const { spawnSync } = require("child_process");
 const path = require("path");
 
-spawnSync(process.execPath, ["src/tests/clean-results.js"], {
+const cleanupResult = spawnSync(process.execPath, ["src/tests/clean-results.js"], {
   cwd: path.resolve(__dirname, "../.."),
   stdio: "inherit",
   shell: false
 });
+
+if (cleanupResult.status !== 0) {
+  process.exit(cleanupResult.status == null ? 1 : cleanupResult.status);
+}
 
 const cucumber = process.platform === "win32"
   ? path.resolve(__dirname, "../../node_modules/.bin/cucumber-js.cmd")
@@ -24,4 +28,8 @@ const report = spawnSync(process.execPath, ["src/tests/generate-report.js"], {
   shell: false
 });
 
-process.exit((report.status === null ? 1 : report.status) || (cucumberResult.status === null ? 1 : cucumberResult.status));
+function childFailed(result) {
+  return Boolean(result.error) || result.signal != null || result.status !== 0;
+}
+
+process.exit(childFailed(report) || childFailed(cucumberResult) ? 1 : 0);

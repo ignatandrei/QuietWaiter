@@ -19,8 +19,8 @@ The runtime application must not gain framework or test-runner dependencies.
 Use Playwright for browser-based end-to-end tests.
 Use Cucumber.js with Gherkin feature files for behavior-driven test specifications.
 
-- Store feature files under `features/`.
-- Implement Gherkin steps with Playwright in `features/steps/`.
+- Store feature files under `src/tests/features/`.
+- Implement Gherkin steps with Playwright in `src/tests/steps/`.
 - Run desktop and mobile browser coverage from a single Playwright configuration.
 - Test the app through its public UI rather than implementation details.
 - Generate and retain Cucumber JSON and HTML reports.

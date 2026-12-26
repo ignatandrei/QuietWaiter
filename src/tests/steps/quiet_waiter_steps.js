@@ -182,7 +182,10 @@ Then("phrase controls are enabled", async function () {
 });
 
 Then("all 10 English phrases have been displayed", async function () {
-  assert.strictEqual(this.seenEnglish.size, 10);
+  const englishValues = new Set(phrases.map(function (phrase) {
+    return phrase.english;
+  }));
+  assert.deepStrictEqual(this.seenEnglish, englishValues);
 });
 
 Then("the displayed phrase differs from the previous phrase", async function () {

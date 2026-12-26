@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "../..");
+const srcDirectory = path.resolve(root, "src");
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -19,10 +20,11 @@ const types = {
 function createServer() {
   return http.createServer(function (request, response) {
     const requestPath = new URL(request.url, "http://localhost").pathname;
-    const relativePath = requestPath === "/" ? "src/index.html" : path.join("src", decodeURIComponent(requestPath).replace(/^\/+/, ""));
-    const filePath = path.resolve(root, relativePath);
+    const relativePath = requestPath === "/" ? "index.html" : decodeURIComponent(requestPath).replace(/^\/+/, "");
+    const filePath = path.resolve(srcDirectory, relativePath);
+    const containedPath = path.relative(srcDirectory, filePath);
 
-    if (!filePath.startsWith(root + path.sep)) {
+    if (containedPath.startsWith(".." + path.sep) || containedPath === ".." || path.isAbsolute(containedPath)) {
       response.writeHead(403);
       response.end("Forbidden");
       return;

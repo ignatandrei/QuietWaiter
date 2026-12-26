@@ -39,11 +39,11 @@ if (!fs.existsSync(jsonFile)) {
       const stepStatuses = (scenario.steps || []).map(function (step) {
         return step.result ? step.result.status : "skipped";
       });
-      const scenarioStatus = stepStatuses.some(function (status) {
-        return status !== "passed" && status !== "skipped";
-      }) ? "failed" : stepStatuses.length > 0 && stepStatuses.every(function (status) {
+      const scenarioStatus = stepStatuses.length > 0 && stepStatuses.every(function (status) {
         return status === "passed";
-      }) ? "passed" : "skipped";
+      }) ? "passed" : stepStatuses.find(function (status) {
+        return status !== "passed" && status !== "skipped";
+      }) || "skipped";
 
       return '<section class="scenario ' + scenarioStatus + '">' +
         '<h3>' + escapeHtml(scenario.name) + ' <span>' + scenarioStatus + '</span></h3>' +
