@@ -146,11 +146,23 @@ When("I select Retry", async function () {
   await waitForAvailable(this.page);
 });
 
+When("I select About", async function () {
+  await this.page.getByRole("link", { name: "About" }).click();
+  await this.page.waitForURL("**/about.html");
+});
+
+When("I select Back to QuietWaiter", async function () {
+  await this.page.getByRole("link", { name: "Back to QuietWaiter" }).click();
+  await this.page.waitForURL(function (url) {
+    return url.pathname === "/" || url.pathname.endsWith("/index.html");
+  });
+  await waitForAvailable(this.page);
+});
+
 Given("the service worker is ready", async function () {
-  await this.page.waitForTimeout(700);
-  await this.page.evaluate(async function () {
-    const registration = await navigator.serviceWorker.getRegistration();
-    if (!registration) throw new Error("Service worker is not registered");
+  await this.page.waitForFunction(function () {
+    const controller = navigator.serviceWorker.controller;
+    return controller && controller.state === "activated";
   });
 });
 
@@ -214,4 +226,30 @@ Then("a Retry control is available", async function () {
 
 Then("QuietWaiter is displayed", async function () {
   await this.page.getByRole("heading", { name: "QuietWaiter" }).waitFor();
+});
+
+Then("the About page is displayed", async function () {
+  await this.page.getByRole("heading", { name: "About" }).waitFor();
+  await this.page.getByText("It has no backend or tracking.", { exact: false }).waitFor();
+});
+
+Then("the About page has the phrase data download", async function () {
+  const link = this.page.getByRole("link", { name: "Download phrase data" });
+  assert.strictEqual(await link.isVisible(), true);
+  assert.strictEqual(await link.getAttribute("href"), "data/quiet-dining-phrases.json");
+  assert.strictEqual(await link.getAttribute("download"), "quiet-dining-phrases.json");
+});
+
+Then("the About page has the issue link", async function () {
+  const link = this.page.getByRole("link", { name: "Add an issue" });
+  assert.strictEqual(await link.isVisible(), true);
+  assert.strictEqual(await link.getAttribute("href"), "https://github.com/ignatandrei/QuietWaiter/issues/new");
+  assert.strictEqual(await link.getAttribute("target"), "_blank");
+});
+
+Then("the About page email is rendered", async function () {
+  const link = this.page.locator("#email-link");
+  await link.waitFor();
+  assert.strictEqual(await link.textContent(), "ignatandrei@yahoo.com");
+  assert.strictEqual(await link.getAttribute("href"), "mailto:ignatandrei@yahoo.com");
 });

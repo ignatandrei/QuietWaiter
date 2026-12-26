@@ -45,6 +45,66 @@ To install:
 The app uses HTML, CSS, and JavaScript.
 The source files are in the `src` folder.
 
+## Run the site locally
+
+The site is static. Use any of the following tools to serve the `src` folder.
+Then open `http://127.0.0.1:4173`.
+
+<details>
+<summary>Python</summary>
+
+Python includes a static file server:
+
+```powershell
+python -m http.server 4173 --directory src
+```
+
+</details>
+
+<details>
+<summary>.NET</summary>
+
+Install `dotnet-serve` once, then serve the `src` folder:
+
+```powershell
+dotnet tool install --global dotnet-serve
+dotnet serve --directory src --port 4173
+```
+
+</details>
+
+<details>
+<summary>npm</summary>
+
+Use the repository's npm start script:
+
+```powershell
+npm install
+npm start
+```
+
+To use a port other than `4173`, set `PORT`:
+
+```powershell
+$env:PORT=4174
+npm start
+```
+
+</details>
+
+<details>
+<summary>Java</summary>
+
+Use the JDK static web server (JDK 18 or later):
+
+```powershell
+jwebserver -d src -p 4173 -b 127.0.0.1
+```
+
+</details>
+
+Stop a running server with `Ctrl+C`.
+
 ## Run the tests
 
 Install the test dependencies and Playwright Chromium browser:

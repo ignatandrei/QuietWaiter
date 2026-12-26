@@ -56,3 +56,13 @@ async function startServer(port) {
 }
 
 module.exports = { startServer };
+
+if (require.main === module) {
+  const port = Number(process.env.PORT || 4173);
+  startServer(port).then(function () {
+    console.log("QuietWaiter: http://127.0.0.1:" + port);
+  }).catch(function (error) {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
