@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./app.js",
   "./about.html",
   "./about.js",
+  "./404.html",
   "./manifest.json",
   "./icons/icon.svg",
   "./icons/icon-192.png",

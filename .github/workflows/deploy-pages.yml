@@ -34,6 +34,7 @@ jobs:
           echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
           sed -i "s/__APP_VERSION__/$VERSION/g" src/index.html
           sed -i "s/__APP_VERSION__/$VERSION/g" src/about.html
+          sed -i "s/__APP_VERSION__/$VERSION/g" src/404.html
           sed -i "s/__APP_VERSION__/$VERSION/g" src/sw.js
 
       - name: Configure Pages
