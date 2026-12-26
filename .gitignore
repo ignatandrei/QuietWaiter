@@ -426,3 +426,7 @@ FodyWeavers.xsd
 #*.lscache
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# E2E test artifacts
+src/tests/results/
+src/tests/traces/

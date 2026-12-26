@@ -1,0 +1,56 @@
+"use strict";
+
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const root = path.resolve(__dirname, "../..");
+
+const types = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webmanifest": "application/manifest+json"
+};
+
+function createServer() {
+  return http.createServer(function (request, response) {
+    const requestPath = new URL(request.url, "http://localhost").pathname;
+    const relativePath = requestPath === "/" ? "src/index.html" : path.join("src", decodeURIComponent(requestPath).replace(/^\/+/, ""));
+    const filePath = path.resolve(root, relativePath);
+
+    if (!filePath.startsWith(root + path.sep)) {
+      response.writeHead(403);
+      response.end("Forbidden");
+      return;
+    }
+
+    fs.readFile(filePath, function (error, content) {
+      if (error) {
+        response.writeHead(error.code === "ENOENT" ? 404 : 500);
+        response.end(error.code === "ENOENT" ? "Not found" : "Server error");
+        return;
+      }
+
+      response.writeHead(200, {
+        "Content-Type": types[path.extname(filePath)] || "application/octet-stream",
+        "Cache-Control": "no-store"
+      });
+      response.end(content);
+    });
+  });
+}
+
+async function startServer(port) {
+  const server = createServer();
+  await new Promise(function (resolve, reject) {
+    server.once("error", reject);
+    server.listen(port, "127.0.0.1", resolve);
+  });
+  return server;
+}
+
+module.exports = { startServer };
