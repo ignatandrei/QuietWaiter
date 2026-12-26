@@ -35,7 +35,7 @@ Feature: QuietWaiter dining phrases
     Then Loading phrases appears
     And language and phrase controls are disabled
 
-  @desktop
+  @desktop @no-service-worker
   Scenario: Retry when phrase data cannot load
     Given phrase loading fails
     And the QuietWaiter app is open

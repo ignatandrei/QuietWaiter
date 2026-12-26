@@ -34,9 +34,10 @@ BeforeAll(async function () {
 
 Before(async function (scenario) {
   const mobile = scenario.pickle.tags.some(function (tag) { return tag.name === "@mobile"; });
+  const blockServiceWorkers = scenario.pickle.tags.some(function (tag) { return tag.name === "@no-service-worker"; });
   this.context = await browser.newContext({
     viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 },
-    serviceWorkers: "allow"
+    serviceWorkers: blockServiceWorkers ? "block" : "allow"
   });
   await this.context.tracing.start({ screenshots: true, snapshots: true });
   this.page = await this.context.newPage();
