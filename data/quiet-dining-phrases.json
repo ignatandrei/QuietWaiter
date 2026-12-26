@@ -1,51 +1,61 @@
 [
   {
     "english": "Hi! I'm having a quiet meal today, thanks. I'll ask if I need anything.",
+    "romanian": "Bună! Azi iau masa în liniște, mulțumesc. Vă voi întreba dacă am nevoie de ceva.",
     "timing": ["start"],
     "tags": ["direct"]
   },
   {
     "english": "I'd prefer to eat quietly, please. No need to check in unless I signal you.",
+    "romanian": "Aș prefera să iau masa în liniște, vă rog. Nu este nevoie să reveniți decât dacă vă fac semn.",
     "timing": ["start"],
     "tags": ["direct"]
   },
   {
     "english": "Thanks for looking after me. I'm not up for conversation, so I'll let you know if I need anything.",
+    "romanian": "Mulțumesc că aveți grijă de mine. Nu sunt disponibil pentru conversație, așa că vă voi anunța dacă am nevoie de ceva.",
     "timing": ["start"],
     "tags": ["direct"]
   },
   {
     "english": "Hello. I'd like some quiet time, please. I'll call you over if I need assistance.",
+    "romanian": "Bună. Aș dori puțină liniște, vă rog. Vă voi chema dacă am nevoie de ajutor.",
     "timing": ["start"],
     "tags": ["formal"]
   },
   {
     "english": "I appreciate it, but I'd prefer minimal interaction today. I'll let you know if I need anything.",
+    "romanian": "Apreciez gestul, dar azi prefer o interacțiune minimă. Vă voi spune dacă am nevoie de ceva.",
     "timing": ["start"],
     "tags": ["formal"]
   },
   {
     "english": "Could you please give me some space and check back only if necessary?",
+    "romanian": "Ați putea, vă rog, să-mi dați puțin spațiu și să reveniți doar dacă este necesar?",
     "timing": ["start"],
     "tags": ["formal"]
   },
   {
     "english": "Quiet meal, please. I'll wave if I need you.",
+    "romanian": "Aș dori o masă liniștită, vă rog. Vă voi face semn dacă am nevoie de dumneavoastră.",
     "timing": ["start"],
     "tags": ["very brief"]
   },
   {
     "english": "I'm all set for now, thank you. I'll get your attention if that changes.",
+    "romanian": "Pentru moment sunt bine servit, vă mulțumesc. Vă voi atrage atenția dacă se schimbă ceva.",
     "timing": ["start"],
     "tags": ["very brief"]
   },
   {
     "english": "No conversation needed today, thanks. I'll ask if I need anything.",
+    "romanian": "Astăzi nu este nevoie de conversație, mulțumesc. Vă voi întreba dacă am nevoie de ceva.",
     "timing": ["start"],
     "tags": ["very brief"]
   },
   {
     "english": "I'd like to dine undisturbed, please. Thank you.",
+    "romanian": "Aș dori să iau masa fără întreruperi, vă rog. Mulțumesc.",
     "timing": ["start"],
     "tags": ["very brief"]
   }
