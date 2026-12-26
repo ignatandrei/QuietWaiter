@@ -2,7 +2,7 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 
 ## Data
 
-- Load phrases from `data/quiet-dining-phrases.json`.
+- Load phrases from `src/data/quiet-dining-phrases.json`.
 - Each phrase must support display in English and Romanian.
 - Use future-ready language handling because more languages may be added later.
 - Timing and tag metadata remain data-only. Do not display metadata or add metadata filters.
@@ -33,7 +33,7 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 ## PWA and installation
 
 - Include a web manifest, app icons, and a service worker.
-- Cache the app shell and `data/quiet-dining-phrases.json` for offline use.
+- Cache the app shell and `src/data/quiet-dining-phrases.json` for offline use.
 - Use a simple quiet-speech-bubble or plate-style icon matching the calm light theme.
 - Show an "Install offline" button only when the browser exposes PWA installation support.
 - After successful installation, hide the install button and show "Installed offline".
