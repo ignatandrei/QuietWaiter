@@ -5,7 +5,8 @@
     "start": "node tests/server.js",
     "test:e2e": "node tests/clean-results.js && cucumber-js --config tests/cucumber.js",
     "test:e2e:report": "node tests/generate-report.js",
-    "test:e2e:ci": "node tests/run-ci.js"
+    "test:e2e:ci": "node tests/run-ci.js",
+    "test:no-javascript": "node tests/no-javascript.js"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
