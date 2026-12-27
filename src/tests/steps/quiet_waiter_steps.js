@@ -141,8 +141,35 @@ When("I select Next phrase once", async function () {
   }, this.previousPhrase);
 });
 
+When("I select Next phrase", async function () {
+  const previousText = await displayedText(this.page);
+  await this.page.getByRole("button", { name: "Next phrase" }).click();
+  await this.page.waitForFunction(function (previous) {
+    const phrase = document.getElementById("phrase");
+    return phrase && phrase.textContent.trim() !== previous;
+  }, previousText);
+});
+
 When("I select Romanian", async function () {
   await this.page.getByLabel("Language").selectOption("romanian");
+});
+
+When("I select the direct tag", async function () {
+  await this.page.getByRole("button", { name: "direct", exact: true }).click();
+  await this.page.waitForFunction(function () {
+    return document.querySelector('[aria-label="Phrase tags"]') !== null;
+  });
+});
+
+When("I select the formal tag", async function () {
+  await this.page.getByRole("button", { name: "formal", exact: true }).click();
+  await this.page.waitForFunction(function () {
+    return document.querySelector('[aria-label="Phrase tags"]') !== null;
+  });
+});
+
+When("I remove the direct tag", async function () {
+  await this.page.getByRole("button", { name: "direct", exact: true }).click();
 });
 
 When("I reload the app", async function () {
@@ -206,6 +233,33 @@ Then("the displayed phrase is a Romanian phrase", async function () {
 Then("phrase controls are enabled", async function () {
   assert.strictEqual(await this.page.getByLabel("Language").isEnabled(), true);
   assert.strictEqual(await this.page.getByRole("button", { name: "Next phrase" }).isEnabled(), true);
+});
+
+Then("no tag selection is a phrase requirement", async function () {
+  assert.strictEqual(await this.page.getByRole("button", { name: "direct", exact: true }).getAttribute("aria-pressed"), "true");
+  assert.strictEqual(await this.page.getByRole("button", { name: "formal", exact: true }).getAttribute("aria-pressed"), "true");
+});
+
+Then("the displayed phrase has the direct or formal tag", async function () {
+  const text = await displayedText(this.page);
+  const matches = phrases.filter(function (phrase) {
+    return phrase.english === text && phrase.tags.some(function (tag) {
+      return tag === "direct" || tag === "formal";
+    });
+  });
+  assert(matches.length > 0, "Displayed phrase is outside the selected tag union");
+});
+
+Then("the direct tag is selected", async function () {
+  assert.strictEqual(await this.page.getByRole("button", { name: "direct", exact: true }).getAttribute("aria-pressed"), "true");
+});
+
+Then("the displayed phrase has the direct tag", async function () {
+  const text = await displayedText(this.page);
+  const matches = phrases.filter(function (phrase) {
+    return phrase.english === text && phrase.tags.includes("direct");
+  });
+  assert(matches.length > 0, "Displayed phrase does not contain the direct tag");
 });
 
 Then("all 30 English phrases have been displayed", async function () {
