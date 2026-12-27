@@ -41,7 +41,9 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Use a simple quiet-speech-bubble or plate-style icon matching the calm light theme.
 - Show an "Install offline" button only when the browser exposes PWA installation support.
 - After successful installation, hide the install button and show "Installed offline".
-- Automatically activate downloaded PWA updates and reload once so users receive the latest data and version.
+- Download and activate PWA app-shell updates, but do not reload the app automatically.
+- When deployment metadata reports a newer or different app version, show a small footer link labeled "Update available - refresh".
+- Keep the selected language in local storage across a user-triggered refresh.
 - Add `src/404.html` in the existing calm visual style with a clear "Back to QuietWaiter" link and consistent header, footer, and version layout.
 - Include `404.html` in the PWA app-shell cache.
 
@@ -51,6 +53,28 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Use the `yyyyMMddHHmmss` format.
 - Display the version in the footer as `Version: yyyyMMddHHmmss`.
 - Use the same version value in the visible UI and PWA cache name.
+- Generate `src/deployment.json` during deployment with exactly these fields:
+  - `name`: `QuietWaiter`
+  - `version`: the same 14-digit UTC deployment version
+  - `branch`: `github.ref_name`
+  - `deployedAtUTC`: an ISO 8601 UTC timestamp that ends with `Z`
+- Require `branch` to be `main`. Do not generate or deploy metadata for another branch.
+- Do not include `src/deployment.json` in the PWA app-shell cache.
+- Fetch `deployment.json` on every page launch with `cache: "no-store"`.
+- Check `deployment.json` again after 24 elapsed hours while the app remains open.
+- Use elapsed wall-clock time for the 24-hour check. Do not require an immediate check when the page becomes visible; check only if 24 hours have elapsed.
+- If a launch or scheduled check fails, keep the existing version fallback and perform no immediate retry. Retry at the next 24-hour check.
+- Validate `name`, `version`, `branch`, and `deployedAtUTC`. Ignore invalid metadata.
+- `name` must be `QuietWaiter`.
+- `version` must contain exactly 14 UTC digits in `yyyyMMddHHmmss` format.
+- `branch` must be `main`.
+- `deployedAtUTC` must be a valid ISO 8601 UTC timestamp ending with `Z`.
+- Replace the visible footer version with the validated deployed version.
+- Keep the existing version fallback visible if `deployment.json` cannot load or is invalid.
+- Apply deployment metadata and footer behavior to `index.html`, `about.html`, and `404.html`.
+- If the validated remote version differs from the running app version, show `Update available - refresh` as a clickable footer link.
+- Keep the mismatch notice visible until the page reloads. Do not auto-hide or allow dismissal.
+- The refresh link must reload the page once. Do not automatically reload from a service-worker `controllerchange` event.
 - Add a GitHub Actions YAML workflow that deploys the app to GitHub Pages.
 - Deploy automatically from pushes to the `main` branch.
 - Add `src/robots.txt` with the production canonical host.
@@ -64,6 +88,11 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Run desktop and mobile browser coverage and retain readable BDD reports and browser failure artifacts.
 - After selecting a phrase, wait for the displayed phrase text to change before recording it or continuing; a completed click does not guarantee that the app has rendered the new phrase.
 - Block service workers in scenarios that do not test PWA behavior. Allow them only in scenarios that explicitly verify offline behavior or service worker updates, to prevent unexpected controller-takeover reloads.
+- Test deployment metadata on page launch and on the 24-hour elapsed check.
+- Test valid metadata updates across `index.html`, `about.html`, and `404.html`.
+- Test mismatch notices and the user-triggered refresh link.
+- Test metadata fetch failures, invalid metadata, and retry behavior at the next 24-hour check.
+- Test that `deployment.json` is not included in the PWA app-shell cache.
 
 ## Search and social sharing
 
@@ -83,7 +112,8 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - While phrase JSON is loading, show `Loading phrases...` in the card and disable the language and phrase controls.
 - If phrase JSON cannot load, show an offline-style error and a `Retry` control.
 - Place `Install offline` below the phrase card. After installation, replace it with `Installed offline` in the footer.
-- Activate downloaded PWA updates immediately and reload once. Preserve the selected language in local storage.
+- Download PWA updates without an automatic reload. Preserve the selected language in local storage.
+- Fetch deployment metadata on launch and at 24-hour elapsed intervals. Show a footer mismatch notice instead of an automatic reload.
 - Generate the deployment UTC timestamp once, in `yyyyMMddHHmmss` format. Inject it into both the visible UI and PWA cache name.
 - Use a cache-first strategy for the app shell and phrase JSON. PWA updates provide newly deployed data.
 - Use a soft light plate icon with a quiet speech bubble as the primary mark.
