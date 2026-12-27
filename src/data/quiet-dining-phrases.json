@@ -58,5 +58,65 @@
     "romanian": "Aș dori să iau masa fără întreruperi, vă rog. Mulțumesc.",
     "timing": ["start"],
     "tags": ["very brief"]
+  },
+  {
+    "english": "I came from a funeral, so I would appreciate a quiet meal and minimal conversation.",
+    "romanian": "Vin de la o înmormântare, așa că aș aprecia o masă liniștită și cât mai puțină conversație.",
+    "timing": ["start"],
+    "tags": ["personal"]
+  },
+  {
+    "english": "I just had a throat operation, so speaking is difficult. Please let me use gestures or write instead.",
+    "romanian": "Tocmai am avut o operație la gât, așa că vorbirea îmi este dificilă. Vă rog să mă lăsați să comunic prin gesturi sau în scris.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm dealing with a difficult personal matter today and would value a quiet, peaceful meal.",
+    "romanian": "Astăzi mă confrunt cu o situație personală dificilă și aș aprecia o masă liniștită și pașnică.",
+    "timing": ["start"],
+    "tags": ["personal"]
+  },
+  {
+    "english": "I'm grieving and need some quiet time. Please don't take my silence personally.",
+    "romanian": "Sunt într-o perioadă de doliu și am nevoie de puțină liniște. Vă rog să nu luați tacerea personal.",
+    "timing": ["start"],
+    "tags": ["personal"]
+  },
+  {
+    "english": "I'm feeling overwhelmed, so I'd appreciate minimal conversation and a calm environment.",
+    "romanian": "Mă simt copleșit și aș aprecia cât mai puțină conversație într-un mediu liniștit.",
+    "timing": ["start"],
+    "tags": ["personal"]
+  },
+  {
+    "english": "I have a migraine and find noise difficult today. Thank you for keeping interactions brief.",
+    "romanian": "Am migrenă și astăzi sunetele sunt greu de suportat. Mulțumesc că păstrați interacțiunea la minimum.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm recovering from surgery and may need extra time. I'd prefer quiet, with no unnecessary conversation.",
+    "romanian": "Mă aflu în recuperare după o operație și aș putea avea nevoie de mai mult timp. Prefer liniștea, fără conversație inutilă.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "My voice is strained right now, so I may not speak much. I can point or write if I need something.",
+    "romanian": "Mi-e obosită vocea acum, așa că s-ar putea să vorbesc puțin. Pot indica sau scrie dacă am nevoie de ceva.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm sensitive to noise today and would appreciate a quiet, low-interaction meal.",
+    "romanian": "Astăzi sunt sensibil la zgomot și aș aprecia o masă liniștită, cu cât mai puțină interacțiune.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm managing a stressful day and would like to eat without conversation.",
+    "romanian": "Trăiesc o zi stresantă și aș vrea să iau masa fără conversație.",
+    "timing": ["start"],
+    "tags": ["personal"]
   }
 ]
