@@ -2,7 +2,7 @@
   "name": "QuietWaiter",
   "short_name": "QuietWaiter",
   "description": "Quiet phrases for a calm dining experience",
-  "id": "./",
+  "id": "/QuietWaiter/",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
