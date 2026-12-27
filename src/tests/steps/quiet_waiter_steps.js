@@ -208,7 +208,7 @@ Then("phrase controls are enabled", async function () {
   assert.strictEqual(await this.page.getByRole("button", { name: "Next phrase" }).isEnabled(), true);
 });
 
-Then("all 10 English phrases have been displayed", async function () {
+Then("all 30 English phrases have been displayed", async function () {
   const englishValues = new Set(phrases.map(function (phrase) {
     return phrase.english;
   }));
