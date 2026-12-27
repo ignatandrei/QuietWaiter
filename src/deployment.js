@@ -30,14 +30,26 @@
     if (!metadata || typeof metadata !== "object") return false;
     if (metadata.name !== "QuietWaiter") return false;
     if (typeof metadata.version !== "string" || !/^\d{14}$/.test(metadata.version)) return false;
+    const versionTimestamp = metadata.version.replace(
+      /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/,
+      "$1-$2-$3T$4:$5:$6.000Z"
+    );
+    const versionDate = new Date(versionTimestamp);
+    if (!Number.isFinite(versionDate.getTime()) || versionDate.toISOString() !== versionTimestamp) return false;
     if (metadata.branch !== "main") return false;
     if (typeof metadata.deployedAtUTC !== "string") return false;
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(metadata.deployedAtUTC)) return false;
     const timestamp = Date.parse(metadata.deployedAtUTC);
-    return Number.isFinite(timestamp);
+    if (!Number.isFinite(timestamp)) return false;
+    const datePart = metadata.deployedAtUTC.slice(0, 10);
+    return new Date(datePart + "T00:00:00Z").toISOString().slice(0, 10) === datePart;
   }
 
+  let checkInProgress = false;
+
   async function checkDeployment() {
+    if (checkInProgress) return;
+    checkInProgress = true;
     const runningVersion = fallbackVersion();
     try {
       const response = await fetch("deployment.json", { cache: "no-store" });
@@ -56,6 +68,7 @@
       // Keep the existing fallback and retry after the elapsed interval.
     } finally {
       nextCheckAt = Date.now() + intervalMs;
+      checkInProgress = false;
     }
   }
 
