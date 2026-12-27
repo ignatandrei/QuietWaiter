@@ -30,12 +30,25 @@ jobs:
       - name: Generate deployment version
         shell: bash
         run: |
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            echo "Deployment metadata requires branch main, got ${GITHUB_REF_NAME}"
+            exit 1
+          fi
           VERSION="$(date -u +%Y%m%d%H%M%S)"
+          DEPLOYED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
           sed -i "s/__APP_VERSION__/$VERSION/g" src/index.html
           sed -i "s/__APP_VERSION__/$VERSION/g" src/about.html
           sed -i "s/__APP_VERSION__/$VERSION/g" src/404.html
           sed -i "s/__APP_VERSION__/$VERSION/g" src/sw.js
+          cat > src/deployment.json <<EOF
+          {
+            "name": "QuietWaiter",
+            "version": "$VERSION",
+            "branch": "$GITHUB_REF_NAME",
+            "deployedAtUTC": "$DEPLOYED_AT"
+          }
+          EOF
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

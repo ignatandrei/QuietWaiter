@@ -152,13 +152,6 @@
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
-
-    let reloading = false;
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (reloading) return;
-      reloading = true;
-      window.location.reload();
-    });
   }
 
   let savedLanguage = null;
@@ -171,19 +164,6 @@
   languageSelect.value = currentLanguage;
 
   if (isInstalled()) markInstalled();
-
-  if (versionElement.textContent.includes("__APP_VERSION__")) {
-    const now = new Date();
-    const localVersion = [
-      now.getUTCFullYear(),
-      String(now.getUTCMonth() + 1).padStart(2, "0"),
-      String(now.getUTCDate()).padStart(2, "0"),
-      String(now.getUTCHours()).padStart(2, "0"),
-      String(now.getUTCMinutes()).padStart(2, "0"),
-      String(now.getUTCSeconds()).padStart(2, "0")
-    ].join("");
-    versionElement.textContent = "Version: " + localVersion;
-  }
 
   loadPhrases();
 })();
