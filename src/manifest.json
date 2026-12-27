@@ -2,9 +2,13 @@
   "name": "QuietWaiter",
   "short_name": "QuietWaiter",
   "description": "Quiet phrases for a calm dining experience",
+  "id": "./",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
+  "categories": ["food", "lifestyle"],
   "background_color": "#f7f5ef",
   "theme_color": "#f7f5ef",
   "icons": [
