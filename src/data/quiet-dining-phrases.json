@@ -118,5 +118,65 @@
     "romanian": "Trăiesc o zi stresantă și aș vrea să iau masa fără conversație.",
     "timing": ["start"],
     "tags": ["personal"]
+  },
+  {
+    "english": "I'm feeling anxious today and need a quiet, predictable meal. Please keep conversation brief.",
+    "romanian": "Astăzi mă simt anxios și am nevoie de o masă liniștită și predictibilă. Vă rog să păstrați conversația scurtă.",
+    "timing": ["start"],
+    "tags": ["personal"]
+  },
+  {
+    "english": "Crowded places and noise can be tiring for me. I'd appreciate a calm, low-interaction meal.",
+    "romanian": "Locurile aglomerate și zgomotul mă obosesc. Aș aprecia o masă calmă, cu puțină interacțiune.",
+    "timing": ["start"],
+    "tags": ["personal"]
+  },
+  {
+    "english": "I use a lot of focus to get through social situations. I prefer to eat quietly today.",
+    "romanian": "Pentru situațiile sociale folosesc multă concentrare. Astăzi prefer să iau masa în liniște.",
+    "timing": ["start"],
+    "tags": ["personal"]
+  },
+  {
+    "english": "I have hearing loss, so a quiet environment would help me. I'll signal you if I need assistance.",
+    "romanian": "Am o problemă de auz, așa că o încăpere liniștită mi-ar fi de ajutor. Vă voi face semn dacă am nevoie de ajutor.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm hard of hearing. Please keep questions brief or write them down if needed.",
+    "romanian": "Aud mai greu. Vă rog să păstrați întrebările scurte sau să le scrieți, dacă este nevoie.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm very tired today and don't have much energy for conversation. Thank you for understanding.",
+    "romanian": "Astăzi sunt foarte obosit și nu am prea multă energie pentru conversație. Mulțumesc că înțelegeți.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm recovering from illness and need a quiet meal. Please check on me only if necessary.",
+    "romanian": "Mă recuperez după o boală și am nevoie de o masă liniștită. Vă rog să reveniți doar dacă este necesar.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm sensitive to bright lights and noise. A quiet, calm meal would help me today.",
+    "romanian": "Sunt sensibil la lumina puternică și la zgomot. Astăzi o masă liniștită și calmă mi-ar fi de ajutor.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm taking medication that makes me feel tired and unwell. I'd prefer to avoid conversation.",
+    "romanian": "Iau un tratament care mă face să mă simt obosit și rău. Prefer să evit conversația.",
+    "timing": ["start"],
+    "tags": ["medical"]
+  },
+  {
+    "english": "I'm new to this area and need some quiet time to settle in. Thank you for giving me space.",
+    "romanian": "Sunt nou în zonă și am nevoie de puțină liniște să mă acomodez. Mulțumesc că-mi dați spațiu.",
+    "timing": ["start"],
+    "tags": ["personal"]
   }
 ]
