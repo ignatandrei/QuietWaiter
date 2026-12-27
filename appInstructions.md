@@ -62,6 +62,8 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Test the app's main functionality rather than visual appearance.
 - Use Playwright and Cucumber.js for browser-based behavior specifications.
 - Run desktop and mobile browser coverage and retain readable BDD reports and browser failure artifacts.
+- After selecting a phrase, wait for the displayed phrase text to change before recording it or continuing; a completed click does not guarantee that the app has rendered the new phrase.
+- Block service workers in scenarios that do not test PWA behavior. Allow them only in scenarios that explicitly verify offline behavior or service worker updates, to prevent unexpected controller-takeover reloads.
 
 ## Search and social sharing
 
