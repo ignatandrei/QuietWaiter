@@ -13,8 +13,8 @@ Feature: QuietWaiter dining phrases
   @desktop
   Scenario: Cycle through English phrases without immediate repeats
     Given the QuietWaiter app is open
-    When I select Next phrase 9 times
-    Then all 10 English phrases have been displayed
+    When I select Next phrase 29 times
+    Then all 30 English phrases have been displayed
     When I select Next phrase once
     Then the displayed phrase differs from the previous phrase
 
