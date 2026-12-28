@@ -56,6 +56,8 @@ Feature: QuietWaiter dining phrases
   @desktop
   Scenario: Search and clear tags in the tag menu
     Given the QuietWaiter app is open
+    When I select the direct tag
+    Then the selected tag count is 1
     When I open the tag menu
     And I search for formal tags
     Then only matching formal tags are shown

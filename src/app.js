@@ -71,6 +71,9 @@
   }
 
   function setTagPanelOpen(open) {
+    if (!open && tagPanel.contains(document.activeElement)) {
+      tagSummary.focus();
+    }
     tagPanel.hidden = !open;
     tagSummary.setAttribute("aria-expanded", open ? "true" : "false");
   }
