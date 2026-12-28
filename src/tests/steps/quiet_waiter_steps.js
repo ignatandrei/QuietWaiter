@@ -74,6 +74,14 @@ async function displayedText(page) {
   return (await page.locator("#phrase").textContent()).trim();
 }
 
+async function openTagMenu(page) {
+  const summary = page.locator("#tag-summary");
+  if (await summary.getAttribute("aria-expanded") !== "true") {
+    await summary.click();
+  }
+  await page.locator("#tag-panel").waitFor({ state: "visible" });
+}
+
 Given("the QuietWaiter app is open", async function () {
   await this.page.goto(baseUrl, { waitUntil: "domcontentloaded" });
   if (this.loadingDelayed) {
@@ -155,26 +163,92 @@ When("I select Romanian", async function () {
 });
 
 When("I select the direct tag", async function () {
+  await openTagMenu(this.page);
+  const previousText = await displayedText(this.page);
   await this.page.getByRole("button", { name: "direct", exact: true }).click();
-  await this.page.waitForFunction(function () {
-    return document.querySelector('[aria-label="Phrase tags"]') !== null;
-  });
+  await this.page.waitForFunction(function (previous) {
+    return document.getElementById("phrase").textContent.trim() !== previous;
+  }, previousText);
 });
 
 When("I select the formal tag", async function () {
+  await openTagMenu(this.page);
+  const previousText = await displayedText(this.page);
   await this.page.getByRole("button", { name: "formal", exact: true }).click();
-  await this.page.waitForFunction(function () {
-    return document.querySelector('[aria-label="Phrase tags"]') !== null;
-  });
+  await this.page.waitForFunction(function (previous) {
+    return document.getElementById("phrase").textContent.trim() !== previous;
+  }, previousText);
 });
 
 When("I remove the direct tag", async function () {
+  await openTagMenu(this.page);
+  const previousText = await displayedText(this.page);
   await this.page.getByRole("button", { name: "direct", exact: true }).click();
+  await this.page.waitForFunction(function (previous) {
+    return document.getElementById("phrase").textContent.trim() !== previous;
+  }, previousText);
 });
 
 When("I reload the app", async function () {
   await this.page.reload({ waitUntil: "domcontentloaded" });
   await waitForAvailable(this.page);
+});
+
+When("I open the tag menu", async function () {
+  await openTagMenu(this.page);
+});
+
+When("I search for formal tags", async function () {
+  await this.page.getByRole("searchbox", { name: "Search tags" }).fill("formal");
+});
+
+Then("only matching formal tags are shown", async function () {
+  const visibleLabels = await this.page.locator(".tag-option:visible span:last-child").allTextContents();
+  assert(visibleLabels.length > 0, "No formal tag search results");
+  assert(visibleLabels.every(function (label) {
+    return label.toLowerCase().includes("formal");
+  }), "Tag search returned a non-matching tag");
+});
+
+When("I clear tag selection", async function () {
+  await this.page.getByRole("button", { name: "Clear", exact: true }).click();
+});
+
+Then("the tag menu is closed", async function () {
+  await this.page.locator("#tag-panel").waitFor({ state: "hidden" });
+  assert.strictEqual(await this.page.locator("#tag-summary").getAttribute("aria-expanded"), "false");
+});
+
+Then("the selected tag count is {int}", async function (count) {
+  assert.strictEqual(await this.page.locator("#tag-count").textContent(), String(count));
+});
+
+When("I press Escape", async function () {
+  await this.page.keyboard.press("Escape");
+});
+
+When("I select outside the tag menu", async function () {
+  await this.page.locator(".app-header h1").click();
+});
+
+When("I select every tag", async function () {
+  const options = this.page.locator(".tag-option");
+  const count = await options.count();
+  for (let index = 0; index < count; index += 1) {
+    const option = options.nth(index);
+    if (await option.getAttribute("aria-pressed") !== "true") {
+      await option.click();
+    }
+  }
+});
+
+Then("the selected tag count equals the available tag count", async function () {
+  await openTagMenu(this.page);
+  const availableCount = await this.page.locator(".tag-option").count();
+  const selectedCount = await this.page.locator(".tag-option[aria-pressed='true']").count();
+  assert.strictEqual(selectedCount, availableCount);
+  assert.strictEqual(await this.page.locator("#tag-count").textContent(), String(availableCount));
+  await this.page.locator("#tag-summary").click();
 });
 
 When("phrase loading is restored", async function () {
@@ -251,6 +325,7 @@ Then("the displayed phrase has the direct or formal tag", async function () {
 });
 
 Then("the direct tag is selected", async function () {
+  await openTagMenu(this.page);
   assert.strictEqual(await this.page.getByRole("button", { name: "direct", exact: true }).getAttribute("aria-pressed"), "true");
 });
 
