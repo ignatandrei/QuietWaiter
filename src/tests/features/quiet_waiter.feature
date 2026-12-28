@@ -45,6 +45,30 @@ Feature: QuietWaiter dining phrases
     And I select Retry
     Then the displayed phrase is an English phrase
 
+  @desktop
+  Scenario: Select multiple tags with union semantics
+    Given the QuietWaiter app is open
+    When I select the direct tag
+    And I select the formal tag
+    Then no tag selection is a phrase requirement
+    And the displayed phrase has the direct or formal tag
+
+  @mobile
+  Scenario: Remember selected tags
+    Given the QuietWaiter app is open
+    When I select the direct tag
+    And I reload the app
+    Then the direct tag is selected
+    And the displayed phrase has the direct tag
+
+  @desktop
+  Scenario: Reset the cycle when tags change
+    Given the QuietWaiter app is open
+    When I select the direct tag
+    And I select Next phrase
+    And I remove the direct tag
+    Then the displayed phrase is an English phrase
+
   @mobile
   Scenario: Continue displaying the app while offline
     Given the QuietWaiter app is open

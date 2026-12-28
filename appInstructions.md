@@ -5,7 +5,7 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Load phrases from `src/data/quiet-dining-phrases.json`.
 - Each phrase must support display in English and Romanian.
 - Use future-ready language handling because more languages may be added later.
-- Timing and tag metadata remain data-only. Do not display metadata or add metadata filters.
+- Timing metadata remains data-only. Tags are display and filter metadata derived dynamically from `src/data/quiet-dining-phrases.json`.
 
 ## Phrase behavior
 
@@ -17,6 +17,16 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Add a compact language dropdown.
 - English is the initial language.
 - Remember the selected language in local storage across visits.
+- Display available tags as compact, accessible toggle chips labeled `Tags`.
+- Derive all available tags from the loaded phrase JSON instead of hard-coding the tag vocabulary.
+- Each phrase may have 2 to 4 tags. A 0-selection state means the full phrase pool.
+- Multiple selected tags use union semantics: include a phrase when it has any selected tag.
+- Remember selected tags in local storage across visits and reloads.
+- Reset the repeat-free cycle when tags or language change.
+- Show a random phrase from the newly filtered pool immediately after a tag or language change.
+- A new filtered cycle must not begin with the phrase shown immediately before the reset when alternatives exist.
+- If no phrase matches the selected tags and language, show `No phrases match these tags.` and disable Next phrase.
+- Keep tag, language, and Next phrase controls disabled during phrase loading or data failure.
 
 ## Interface
 
@@ -86,6 +96,7 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Test the app's main functionality rather than visual appearance.
 - Use Playwright and Cucumber.js for browser-based behavior specifications.
 - Run desktop and mobile browser coverage and retain readable BDD reports and browser failure artifacts.
+- Test tag union selection, no-selection behavior, tag persistence, tag/language filtering, cycle reset, and empty-pool behavior.
 - After selecting a phrase, wait for the displayed phrase text to change before recording it or continuing; a completed click does not guarantee that the app has rendered the new phrase.
 - Block service workers in scenarios that do not test PWA behavior. Allow them only in scenarios that explicitly verify offline behavior or service worker updates, to prevent unexpected controller-takeover reloads.
 - Test deployment metadata on page launch and on the 24-hour elapsed check.

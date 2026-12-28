@@ -2,9 +2,11 @@
   "use strict";
 
   const languageKey = "quietwaiter-language";
+  const tagsKey = "quietwaiter-tags";
   const card = document.querySelector(".phrase-card");
   const phraseElement = document.getElementById("phrase");
   const languageSelect = document.getElementById("language");
+  const tagOptions = document.getElementById("tag-options");
   const nextButton = document.getElementById("next");
   const retryButton = document.getElementById("retry");
   const installButton = document.getElementById("install");
@@ -15,6 +17,8 @@
   let currentLanguage = "english";
   let shownIndices = new Set();
   let lastShownIndex = null;
+  let selectedTags = new Set();
+  let availableTags = [];
   let deferredInstallPrompt = null;
 
   function randomIndex(indices) {
@@ -27,6 +31,7 @@
     phraseElement.textContent = "Loading phrases...";
     retryButton.hidden = true;
     languageSelect.disabled = true;
+    setTagControlsDisabled(true);
     nextButton.disabled = true;
   }
 
@@ -36,6 +41,7 @@
     phraseElement.textContent = "Offline: phrases could not be loaded.";
     retryButton.hidden = false;
     languageSelect.disabled = true;
+    setTagControlsDisabled(true);
     nextButton.disabled = true;
   }
 
@@ -44,14 +50,45 @@
     card.setAttribute("aria-busy", "false");
     retryButton.hidden = true;
     languageSelect.disabled = false;
+    setTagControlsDisabled(false);
+    updateAvailableState();
+  }
+
+  function setTagControlsDisabled(disabled) {
+    tagOptions.querySelectorAll("button").forEach(function (button) {
+      button.disabled = disabled;
+    });
+  }
+
+  function getFilteredIndices() {
+    return phrases
+      .map(function (_, index) { return index; })
+      .filter(function (index) {
+        const item = phrases[index];
+        if (!Array.isArray(item.tags)) return false;
+        if (selectedTags.size === 0) return true;
+        return item.tags.some(function (tag) { return selectedTags.has(tag); });
+      });
+  }
+
+  function updateAvailableState() {
+    const pool = getFilteredIndices();
+    card.classList.remove("is-empty");
+    if (pool.length === 0) {
+      card.classList.add("is-empty");
+      card.setAttribute("aria-busy", "false");
+      phraseElement.textContent = "No phrases match these tags.";
+      nextButton.disabled = true;
+      return;
+    }
+    card.setAttribute("aria-busy", "false");
     nextButton.disabled = false;
   }
 
   function startNewCycle(excludeIndex) {
-    const available = phrases
-      .map(function (_, index) { return index; })
+    const available = getFilteredIndices()
       .filter(function (index) { return index !== excludeIndex; });
-    const pool = available.length ? available : phrases.map(function (_, index) { return index; });
+    const pool = available.length ? available : getFilteredIndices();
     shownIndices = new Set();
     return randomIndex(pool);
   }
@@ -68,14 +105,22 @@
 
   function showInitialPhrase() {
     shownIndices = new Set();
-    const index = randomIndex(phrases.map(function (_, phraseIndex) { return phraseIndex; }));
-    showPhrase(index);
+    const pool = getFilteredIndices();
+    if (pool.length === 0) {
+      updateAvailableState();
+      return;
+    }
+    showPhrase(randomIndex(pool));
   }
 
   function showNextPhrase() {
-    const available = phrases
-      .map(function (_, index) { return index; })
+    const available = getFilteredIndices()
       .filter(function (index) { return !shownIndices.has(index); });
+
+    if (getFilteredIndices().length === 0) {
+      updateAvailableState();
+      return;
+    }
 
     if (available.length === 0) {
       showPhrase(startNewCycle(lastShownIndex));
@@ -83,6 +128,45 @@
     }
 
     showPhrase(randomIndex(available));
+  }
+
+  function saveSelectedTags() {
+    try {
+      localStorage.setItem(tagsKey, JSON.stringify(Array.from(selectedTags)));
+    } catch (error) {
+      // Continue changing tags when browser storage is unavailable.
+    }
+  }
+
+  function renderTagOptions() {
+    tagOptions.replaceChildren();
+    availableTags.forEach(function (tag) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "tag-option";
+      button.textContent = tag;
+      button.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
+      button.disabled = false;
+      button.addEventListener("click", function () {
+        if (selectedTags.has(tag)) {
+          selectedTags.delete(tag);
+        } else {
+          selectedTags.add(tag);
+        }
+        saveSelectedTags();
+        button.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
+        const previousIndex = lastShownIndex;
+        const pool = getFilteredIndices();
+        if (pool.length === 0) {
+          updateAvailableState();
+          return;
+        }
+        shownIndices = new Set();
+        const index = startNewCycle(previousIndex);
+        showPhrase(index);
+      });
+      tagOptions.appendChild(button);
+    });
   }
 
   async function loadPhrases() {
@@ -99,6 +183,25 @@
       }
 
       phrases = data;
+      availableTags = Array.from(new Set(
+        phrases.flatMap(function (item) {
+          return Array.isArray(item.tags) ? item.tags : [];
+        })
+      )).sort(function (left, right) {
+        return left.localeCompare(right);
+      });
+      let savedTags = [];
+      try {
+        savedTags = JSON.parse(localStorage.getItem(tagsKey) || "[]");
+      } catch (error) {
+        savedTags = [];
+      }
+      if (Array.isArray(savedTags)) {
+        selectedTags = new Set(savedTags.filter(function (tag) {
+          return availableTags.includes(tag);
+        }));
+      }
+      renderTagOptions();
       setAvailable();
       showInitialPhrase();
     } catch (error) {
@@ -117,6 +220,11 @@
     }
 
     const previousIndex = lastShownIndex;
+    const pool = getFilteredIndices();
+    if (pool.length === 0) {
+      updateAvailableState();
+      return;
+    }
     const index = startNewCycle(previousIndex);
     showPhrase(index);
   });
