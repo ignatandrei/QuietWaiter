@@ -154,7 +154,7 @@
           selectedTags.add(tag);
         }
         saveSelectedTags();
-        renderTagOptions();
+        button.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
         const previousIndex = lastShownIndex;
         const pool = getFilteredIndices();
         if (pool.length === 0) {
