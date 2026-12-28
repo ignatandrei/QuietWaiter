@@ -56,6 +56,8 @@ Feature: QuietWaiter dining phrases
   @desktop
   Scenario: Search and clear tags in the tag menu
     Given the QuietWaiter app is open
+    Then the total phrase count is displayed
+    And every tag displays its phrase count
     When I select the direct tag
     Then the selected tag count is 1
     When I open the tag menu
