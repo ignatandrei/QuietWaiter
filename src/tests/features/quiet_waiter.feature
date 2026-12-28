@@ -53,6 +53,36 @@ Feature: QuietWaiter dining phrases
     Then no tag selection is a phrase requirement
     And the displayed phrase has the direct or formal tag
 
+  @desktop
+  Scenario: Search and clear tags in the tag menu
+    Given the QuietWaiter app is open
+    When I select the direct tag
+    Then the selected tag count is 1
+    When I open the tag menu
+    And I search for formal tags
+    Then only matching formal tags are shown
+    When I clear tag selection
+    Then the tag menu is closed
+    And the selected tag count is 0
+
+  @mobile
+  Scenario: Close the tag menu with Escape or outside click
+    Given the QuietWaiter app is open
+    When I open the tag menu
+    And I press Escape
+    Then the tag menu is closed
+    When I open the tag menu
+    And I select outside the tag menu
+    Then the tag menu is closed
+
+  @desktop
+  Scenario: Close the tag menu after selecting every tag
+    Given the QuietWaiter app is open
+    When I open the tag menu
+    And I select every tag
+    Then the tag menu is closed
+    And the selected tag count equals the available tag count
+
   @mobile
   Scenario: Remember selected tags
     Given the QuietWaiter app is open

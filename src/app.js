@@ -7,6 +7,11 @@
   const phraseElement = document.getElementById("phrase");
   const languageSelect = document.getElementById("language");
   const tagOptions = document.getElementById("tag-options");
+  const tagSummary = document.getElementById("tag-summary");
+  const tagPanel = document.getElementById("tag-panel");
+  const tagSearch = document.getElementById("tag-search");
+  const tagClear = document.getElementById("tag-clear");
+  const tagCount = document.getElementById("tag-count");
   const nextButton = document.getElementById("next");
   const retryButton = document.getElementById("retry");
   const installButton = document.getElementById("install");
@@ -31,6 +36,7 @@
     phraseElement.textContent = "Loading phrases...";
     retryButton.hidden = true;
     languageSelect.disabled = true;
+    setTagPanelOpen(false);
     setTagControlsDisabled(true);
     nextButton.disabled = true;
   }
@@ -41,6 +47,7 @@
     phraseElement.textContent = "Offline: phrases could not be loaded.";
     retryButton.hidden = false;
     languageSelect.disabled = true;
+    setTagPanelOpen(false);
     setTagControlsDisabled(true);
     nextButton.disabled = true;
   }
@@ -55,9 +62,29 @@
   }
 
   function setTagControlsDisabled(disabled) {
+    tagSummary.disabled = disabled;
+    tagSearch.disabled = disabled;
+    tagClear.disabled = disabled;
     tagOptions.querySelectorAll("button").forEach(function (button) {
       button.disabled = disabled;
     });
+  }
+
+  function setTagPanelOpen(open) {
+    if (!open && tagPanel.contains(document.activeElement)) {
+      tagSummary.focus();
+    }
+    tagPanel.hidden = !open;
+    tagSummary.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function updateTagCount() {
+    const count = selectedTags.size;
+    tagCount.textContent = String(count);
+    tagCount.setAttribute(
+      "aria-label",
+      count === 1 ? "1 tag selected" : count + " tags selected"
+    );
   }
 
   function getFilteredIndices() {
@@ -144,9 +171,15 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "tag-option";
-      button.textContent = tag;
       button.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
       button.disabled = false;
+      const check = document.createElement("span");
+      check.className = "tag-option-check";
+      check.setAttribute("aria-hidden", "true");
+      check.textContent = "\u2713";
+      const label = document.createElement("span");
+      label.textContent = tag;
+      button.append(check, label);
       button.addEventListener("click", function () {
         if (selectedTags.has(tag)) {
           selectedTags.delete(tag);
@@ -155,6 +188,10 @@
         }
         saveSelectedTags();
         button.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
+        updateTagCount();
+        if (selectedTags.size === availableTags.length) {
+          setTagPanelOpen(false);
+        }
         const previousIndex = lastShownIndex;
         const pool = getFilteredIndices();
         if (pool.length === 0) {
@@ -167,6 +204,7 @@
       });
       tagOptions.appendChild(button);
     });
+    updateTagCount();
   }
 
   async function loadPhrases() {
@@ -227,6 +265,57 @@
     }
     const index = startNewCycle(previousIndex);
     showPhrase(index);
+  });
+
+  tagSummary.addEventListener("click", function () {
+    const open = tagPanel.hidden;
+    if (open) {
+      tagSearch.value = "";
+      tagOptions.querySelectorAll(".tag-option").forEach(function (button) {
+        button.hidden = false;
+      });
+    }
+    setTagPanelOpen(open);
+  });
+
+  tagClear.addEventListener("click", function () {
+    selectedTags.clear();
+    saveSelectedTags();
+    updateTagCount();
+    tagOptions.querySelectorAll(".tag-option").forEach(function (button) {
+      const label = button.querySelector("span:last-child").textContent;
+      button.setAttribute("aria-pressed", selectedTags.has(label) ? "true" : "false");
+    });
+    const previousIndex = lastShownIndex;
+    const pool = getFilteredIndices();
+    if (pool.length > 0) {
+      shownIndices = new Set();
+      showPhrase(startNewCycle(previousIndex));
+    }
+    setTagPanelOpen(false);
+  });
+
+  tagSearch.addEventListener("input", function () {
+    const query = tagSearch.value.trim().toLocaleLowerCase();
+    tagOptions.querySelectorAll(".tag-option").forEach(function (button) {
+      const label = button.querySelector("span:last-child").textContent;
+      button.hidden = !label.toLocaleLowerCase().includes(query);
+    });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !tagPanel.hidden) {
+      setTagPanelOpen(false);
+      tagSummary.focus();
+    }
+  });
+
+  document.addEventListener("pointerdown", function (event) {
+    if (!tagPanel.hidden &&
+        !tagPanel.contains(event.target) &&
+        !tagSummary.contains(event.target)) {
+      setTagPanelOpen(false);
+    }
   });
 
   nextButton.addEventListener("click", showNextPhrase);

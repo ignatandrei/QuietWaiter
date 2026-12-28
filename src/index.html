@@ -40,9 +40,23 @@
     </header>
 
     <main class="main-content">
-      <section class="tag-filter" aria-labelledby="tag-filter-title">
-        <h2 id="tag-filter-title">Tags</h2>
-        <div id="tag-options" class="tag-options" role="group" aria-label="Phrase tags"></div>
+      <section class="tag-filter" aria-label="Phrase tags">
+        <button id="tag-summary" class="tag-summary" type="button" aria-expanded="false" aria-controls="tag-panel" disabled>
+          <span>Tags</span>
+          <span id="tag-count" class="tag-count" aria-label="0 tags selected">0</span>
+          <span class="tag-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div id="tag-panel" class="tag-panel" role="dialog" aria-label="Filter phrases by tags" hidden>
+          <div class="tag-panel-header">
+            <strong>Filter phrases</strong>
+            <button id="tag-clear" class="tag-clear" type="button">Clear</button>
+          </div>
+          <label class="tag-search-label">
+            <span class="visually-hidden">Search tags</span>
+            <input id="tag-search" class="tag-search" type="search" placeholder="Search tags" autocomplete="off">
+          </label>
+          <div id="tag-options" class="tag-options" role="group" aria-label="Available tags"></div>
+        </div>
       </section>
 
       <section class="phrase-card" aria-live="polite" aria-busy="true">
