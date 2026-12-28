@@ -210,7 +210,7 @@ button:disabled {
   place-items: center;
   border-radius: 999px;
   background: #f1eee5;
-  color: var(--muted);
+  color: var(--text);
   font-size: 0.78rem;
 }
 

@@ -178,6 +178,7 @@
         return Array.isArray(item.tags) && item.tags.includes(tag);
       }).length;
       button.setAttribute("aria-label", tag);
+      button.setAttribute("aria-description", tagPhraseCount + (tagPhraseCount === 1 ? " phrase" : " phrases"));
       button.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
       button.disabled = false;
       const check = document.createElement("span");
