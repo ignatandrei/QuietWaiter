@@ -17,7 +17,13 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Add a compact language dropdown.
 - English is the initial language.
 - Remember the selected language in local storage across visits.
-- Display available tags as compact, accessible toggle chips labeled `Tags`.
+- Show a compact `Tags` button above the phrase card, with the number of selected tags.
+- Open a menu with accessible tag toggles, a `Search tags` field, and a `Clear` control.
+- Filter the tag list as the user types, without changing the selected tags. Reset the search when the menu reopens.
+- Make the tag list scrollable and usable on mobile devices, including when there are 50 or more tags.
+- Close the menu when the user selects all available tags, selects `Clear`, presses Escape, selects the `Tags` button again, or clicks or taps outside the menu.
+- `Clear` removes all tag selections and restores the full phrase pool.
+- Expose the menu's expanded state, selected count, and each tag's selected state to assistive technology. Return focus to the `Tags` button when closing the menu with Escape or while focus is inside the menu.
 - Derive all available tags from the loaded phrase JSON instead of hard-coding the tag vocabulary.
 - Each phrase may have 2 to 4 tags. A 0-selection state means the full phrase pool.
 - Multiple selected tags use union semantics: include a phrase when it has any selected tag.
@@ -97,6 +103,8 @@ Create QuietWaiter as a simple, dependency-free, mobile-first web frontend and P
 - Use Playwright and Cucumber.js for browser-based behavior specifications.
 - Run desktop and mobile browser coverage and retain readable BDD reports and browser failure artifacts.
 - Test tag union selection, no-selection behavior, tag persistence, tag/language filtering, cycle reset, and empty-pool behavior.
+- Test opening and closing the tag menu, searching tags, clearing selections, the selected count, and automatic closing after selecting every tag.
+- Test menu dismissal with Escape and an outside click or tap, keyboard focus, and mobile use with a scrollable large tag list.
 - After selecting a phrase, wait for the displayed phrase text to change before recording it or continuing; a completed click does not guarantee that the app has rendered the new phrase.
 - Block service workers in scenarios that do not test PWA behavior. Allow them only in scenarios that explicitly verify offline behavior or service worker updates, to prevent unexpected controller-takeover reloads.
 - Test deployment metadata on page launch and on the 24-hour elapsed check.
