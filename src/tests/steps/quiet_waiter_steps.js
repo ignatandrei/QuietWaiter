@@ -203,11 +203,36 @@ When("I search for formal tags", async function () {
 });
 
 Then("only matching formal tags are shown", async function () {
-  const visibleLabels = await this.page.locator(".tag-option:visible span:last-child").allTextContents();
+  const visibleLabels = await this.page.locator(".tag-option:visible .tag-option-label").allTextContents();
   assert(visibleLabels.length > 0, "No formal tag search results");
   assert(visibleLabels.every(function (label) {
     return label.toLowerCase().includes("formal");
   }), "Tag search returned a non-matching tag");
+});
+
+Then("the total phrase count is displayed", async function () {
+  assert.strictEqual(
+    await this.page.locator("#phrase-total").textContent(),
+    phrases.length + (phrases.length === 1 ? " phrase" : " phrases")
+  );
+});
+
+Then("every tag displays its phrase count", async function () {
+  await openTagMenu(this.page);
+  const options = this.page.locator(".tag-option");
+  const count = await options.count();
+  for (let index = 0; index < count; index += 1) {
+    const option = options.nth(index);
+    const tag = (await option.locator(".tag-option-label").textContent()).trim();
+    const expected = phrases.filter(function (phrase) {
+      return Array.isArray(phrase.tags) && phrase.tags.includes(tag);
+    }).length;
+    assert.strictEqual(
+      (await option.locator(".tag-option-count").textContent()).trim(),
+      String(expected),
+      "Incorrect phrase count for tag: " + tag
+    );
+  }
 });
 
 When("I clear tag selection", async function () {

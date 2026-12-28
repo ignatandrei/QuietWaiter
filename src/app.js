@@ -12,6 +12,7 @@
   const tagSearch = document.getElementById("tag-search");
   const tagClear = document.getElementById("tag-clear");
   const tagCount = document.getElementById("tag-count");
+  const phraseTotal = document.getElementById("phrase-total");
   const nextButton = document.getElementById("next");
   const retryButton = document.getElementById("retry");
   const installButton = document.getElementById("install");
@@ -34,6 +35,7 @@
     card.classList.remove("is-error");
     card.setAttribute("aria-busy", "true");
     phraseElement.textContent = "Loading phrases...";
+    phraseTotal.textContent = "";
     retryButton.hidden = true;
     languageSelect.disabled = true;
     setTagPanelOpen(false);
@@ -45,6 +47,7 @@
     card.classList.add("is-error");
     card.setAttribute("aria-busy", "false");
     phraseElement.textContent = "Offline: phrases could not be loaded.";
+    phraseTotal.textContent = "";
     retryButton.hidden = false;
     languageSelect.disabled = true;
     setTagPanelOpen(false);
@@ -171,6 +174,10 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "tag-option";
+      const tagPhraseCount = phrases.filter(function (item) {
+        return Array.isArray(item.tags) && item.tags.includes(tag);
+      }).length;
+      button.setAttribute("aria-label", tag);
       button.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
       button.disabled = false;
       const check = document.createElement("span");
@@ -178,8 +185,13 @@
       check.setAttribute("aria-hidden", "true");
       check.textContent = "\u2713";
       const label = document.createElement("span");
+      label.className = "tag-option-label";
       label.textContent = tag;
-      button.append(check, label);
+      const count = document.createElement("span");
+      count.className = "tag-option-count";
+      count.setAttribute("aria-label", tagPhraseCount + (tagPhraseCount === 1 ? " phrase" : " phrases"));
+      count.textContent = String(tagPhraseCount);
+      button.append(check, label, count);
       button.addEventListener("click", function () {
         if (selectedTags.has(tag)) {
           selectedTags.delete(tag);
@@ -228,6 +240,7 @@
       )).sort(function (left, right) {
         return left.localeCompare(right);
       });
+      phraseTotal.textContent = phrases.length + (phrases.length === 1 ? " phrase" : " phrases");
       let savedTags = [];
       try {
         savedTags = JSON.parse(localStorage.getItem(tagsKey) || "[]");
@@ -283,7 +296,7 @@
     saveSelectedTags();
     updateTagCount();
     tagOptions.querySelectorAll(".tag-option").forEach(function (button) {
-      const label = button.querySelector("span:last-child").textContent;
+      const label = button.querySelector(".tag-option-label").textContent;
       button.setAttribute("aria-pressed", selectedTags.has(label) ? "true" : "false");
     });
     const previousIndex = lastShownIndex;
@@ -298,7 +311,7 @@
   tagSearch.addEventListener("input", function () {
     const query = tagSearch.value.trim().toLocaleLowerCase();
     tagOptions.querySelectorAll(".tag-option").forEach(function (button) {
-      const label = button.querySelector("span:last-child").textContent;
+      const label = button.querySelector(".tag-option-label").textContent;
       button.hidden = !label.toLocaleLowerCase().includes(query);
     });
   });
